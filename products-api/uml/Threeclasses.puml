@@ -1,4 +1,14 @@
 @startuml
+class Product {
+- id : Long
+- name : String
+- price : double
++ Product()
++ Product(id : Long, name : String, price : double)
++ getId() : Long
++ getName() : String
++ getPrice() : double
+}
 class Customer {
 - id : Long
 - name : String
@@ -21,6 +31,5 @@ class Address {
 + getCity() : String
 + getPostcode() : String
 }
-' Customer --> Address is an association: a Customer has an Address
 Customer --> Address
 @enduml
