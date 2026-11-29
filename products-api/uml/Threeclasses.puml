@@ -9,6 +9,22 @@ class Product {
 + getName() : String
 + getPrice() : double
 }
+class ProductService {
+- products : List<Product>
+- nextId : Long
++ getAllProducts() : List<Product>
++ getProductById(id : Long) : Optional<Product>
++ addProduct(product : Product) : Product
++ deleteProduct(id : Long) : void
++ findByName(name : String) : List<Product>
+}
+class ProductController {
+- productService : ProductService
++ getAllProducts() : List<Product>
++ getProductById(id : Long) : Product
++ addProduct(product : Product) : Product
++ deleteProduct(id : Long) : void
+}
 class Customer {
 - id : Long
 - name : String
@@ -32,4 +48,8 @@ class Address {
 + getPostcode() : String
 }
 Customer --> Address
+'..> is a dependency: DASHED line, open arrow
+ProductController ..> ProductService
+' --> is an association: SOLID line
+ProductService --> Product
 @enduml
