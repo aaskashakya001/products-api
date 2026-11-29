@@ -47,9 +47,22 @@ class Address {
 + getCity() : String
 + getPostcode() : String
 }
+class DigitalProduct {
+- downloadUrl : String
+- fileSizeMB : double
++ getDownloadUrl() : String
+}
+class PhysicalProduct {
+- weightKg : double
+- dimensions : String
++ getWeightKg() : double
+}
 Customer --> Address
 '..> is a dependency: DASHED line, open arrow
 ProductController ..> ProductService
 ' --> is an association: SOLID line
 ProductService --> Product
+' <|-- is the inheritance arrow. The PARENT goes on the left.
+Product <|-- DigitalProduct
+Product <|-- PhysicalProduct
 @enduml
