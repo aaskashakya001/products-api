@@ -2,6 +2,7 @@ package uk.ac.westminster.products_api;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
 
 import java.util.List;
 
@@ -18,8 +19,10 @@ public class ProductController {
 
     @GetMapping("/products/{id}")
     public Product getProductById(@PathVariable Long id){
-        return productService.getProductById(id).orElse(null);
+        return productService.getProductById(id);
     }
+
+    @ResponseStatus(HttpStatus.CREATED)
 
     @PostMapping("/products")
     public Product addProduct(@RequestBody DigitalProduct product){

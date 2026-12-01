@@ -1,6 +1,8 @@
 package uk.ac.westminster.products_api;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.ResponseStatus;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -23,18 +25,25 @@ public class ProductService {
         return products;
     }
 
-    public Optional<Product> getProductById(Long id){
-        return products.stream() .filter(p->p.getId().equals(id)) .findFirst();
+    public Product getProductById(Long id){
+        return products.stream() .filter(p->p.getId().equals(id)) .findFirst() .orElseThrow(()->new ProductNotFoundException(id));
     }
 
     public Product addProduct(Product product){
+        if(product.getPrice() <=0){
+            throw new InvalidProductException("Price must be greater than 0");
+        }
         product.setId(nextId++);
         products.add(product);
         return product;
     }
 
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteProduct(Long id){
-        products.removeIf(p->p.getId().equals(id));
+        boolean removed= products.removeIf(p->p.getId().equals(id));
+        if(!removed){
+            throw new ProductNotFoundException(id);
+        }
     }
 
     public List<Product> findByName(String name){
